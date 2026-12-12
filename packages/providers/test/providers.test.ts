@@ -94,6 +94,17 @@ describe("pricing", () => {
     );
   });
 
+  test("GPT-6.3 Astra: GPT-6.2 Astra's $8 / $0.40 / $10 / $40, 2× and 1.5× above 272K, no tier", () => {
+    expect(costNanoUsd("gpt-6.3-astra", usage(100_000, 1000, 100_000, 72_000))).toBe(
+      100_000 * 8000 + 1000 * 40000 + 100_000 * 400 + 72_000 * 10000,
+    );
+    expect(costNanoUsd("gpt-6.3-astra", usage(100_001, 1000, 100_000, 72_000))).toBe(
+      100_001 * 16000 + 1000 * 60000 + 100_000 * 800 + 72_000 * 20000,
+    );
+    expect(MODEL_CATALOG["gpt-6.3-astra"]).toMatchObject({ label: "GPT-6.3 Astra", reasoning: true });
+    expect(MODEL_CATALOG["gpt-6.3-astra"]?.tier).toBeUndefined();
+  });
+
   test("GPT-6.2 Sol and Astra: $2 / $0.10 / $2.50 / $10 and $8 / $0.40 / $10 / $40, 2× and 1.5× above 272K", () => {
     expect(costNanoUsd("gpt-6.2-sol", usage(100_000, 1000, 100_000, 72_000))).toBe(
       100_000 * 2000 + 1000 * 10000 + 100_000 * 100 + 72_000 * 2500,
